@@ -1,0 +1,85 @@
+{
+  "info": {
+    "_postman_id": "1ad0874c-4032-46d8-b123-64b89eff97ea",
+    "name": "Chuck Norries",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53794615",
+    "_collection_link": "https://go.postman.co/collection/53794615-1ad0874c-4032-46d8-b123-64b89eff97ea?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "random chuck",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code es 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.chucknorris.io/jokes/random",
+          "protocol": "https",
+          "host": [
+            "api",
+            "chucknorris",
+            "io"
+          ],
+          "path": [
+            "jokes",
+            "random"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Chuck categorias",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const respuesta = pm.response.json()\r",
+              "pm.test(\"El número total de categorías es exactamente 16\", function () {\r",
+              "    pm.expect(respuesta).to.have.lengthOf(16);\r",
+              "})\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.chucknorris.io/jokes/categories",
+          "protocol": "https",
+          "host": [
+            "api",
+            "chucknorris",
+            "io"
+          ],
+          "path": [
+            "jokes",
+            "categories"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
